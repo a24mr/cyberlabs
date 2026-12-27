@@ -1,0 +1,37 @@
+{% extends "base.html" %}
+{% block title %}Mission board | ClinicLine{% endblock %}
+{% block content %}
+<div class="heading">
+  <div class="brief">
+    <h1>Mission board</h1>
+    <p>ClinicLine has hired you to assess its new patient portal. You start with what any visitor has: the public site and the right to create an account. Find out how far a patient can get.</p>
+    <p class="muted">Each objective hides a flag that looks like <code>CLINICLINE{...}</code>. Stay within this portal, and skip the source code until you finish.</p>
+  </div>
+  <p class="score"><strong>{{ score }}</strong> of {{ total }} points</p>
+</div>
+<ol class="stops board">
+  {% for stage in stages %}
+  <li id="stage-{{ stage.number }}" class="{{ 'done' if stage.solved }}">
+    <p class="when">Objective {{ stage.number }}<span>{{ stage.value }} points</span></p>
+    <div>
+      <h2>{{ stage.title }}</h2>
+      <p>{{ stage.goal }}</p>
+      {% if stage.hints %}<ol class="hints">{% for hint in stage.hints %}<li>{{ hint }}</li>{% endfor %}</ol>{% endif %}
+      {% if stage.solved %}<p class="solved">Complete</p>
+      {% else %}
+      <form method="post" action="{{ url_for('lab.submit_flag', number=stage.number) }}" class="flagform">
+        <input type="hidden" name="form_token" value="{{ form_token() }}">
+        <input name="flag" aria-label="Flag for objective {{ stage.number }}" placeholder="CLINICLINE{...}" autocomplete="off" required>
+        <button class="button">Submit flag</button>
+      </form>
+      {% if stage.hints_left %}
+      <form method="post" action="{{ url_for('lab.hint', number=stage.number) }}">
+        <input type="hidden" name="form_token" value="{{ form_token() }}">
+        <button class="linklike">Show a hint (costs {{ hint_cost }} points, {{ stage.hints_left }} left)</button>
+      </form>
+      {% endif %}{% endif %}
+    </div>
+  </li>
+  {% endfor %}
+</ol>
+{% endblock %}

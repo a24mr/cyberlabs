@@ -1,0 +1,10 @@
+{% extends "base.html" %}
+{% block title %}{{ report.title }} | ClinicLine{% endblock %}
+{% block content %}
+<p><a href="{{ url_for('desk.overview') }}">Back to front desk</a></p>
+<article class="document">
+  <h1>{{ report.title }}</h1>
+  <p class="muted">{{ report.summary }}</p>
+  <p class="prose">{{ report.body }}</p>
+</article>
+{% endblock %}

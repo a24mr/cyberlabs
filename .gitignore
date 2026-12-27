@@ -1,0 +1,17 @@
+# Safeguard: solutions and spoilers must never be committed
+private/
+
+# Internal workspace files, not for publication
+.tools/
+/docs/
+/templates/
+CLAUDE.md
+PROGRESS.md
+
+# Local artifacts
+instance/
+.venv/
+__pycache__/
+*.pyc
+.env
+*.db

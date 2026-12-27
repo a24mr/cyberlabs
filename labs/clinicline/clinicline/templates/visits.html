@@ -1,0 +1,28 @@
+{% extends "base.html" %}
+{% block title %}My visits | ClinicLine{% endblock %}
+{% block content %}
+<div class="heading">
+  <div><h1>My visits</h1><p class="muted">Signed in as {{ g.user.full_name }}</p></div>
+  {% if visits %}<a class="button" href="{{ url_for('portal.book') }}">Book a visit</a>{% endif %}
+</div>
+{% if visits %}
+<ol class="stops">
+  {% for visit in visits %}
+  <li>
+    <p class="when">{{ visit.visit_date }}<span>{{ visit.visit_time }}</span></p>
+    <div>
+      <h2><a href="{{ url_for('portal.appointment', appointment_id=visit.id) }}">{{ visit.service }}</a></h2>
+      <p>{{ visit.clinician }}, {{ visit.clinic }}</p>
+      <p class="muted">Visit {{ visit.id }}</p>
+    </div>
+  </li>
+  {% endfor %}
+</ol>
+{% else %}
+<div class="empty">
+  <h2>No visits yet</h2>
+  <p>Choose a clinic, a service, and a time. Your booking will appear here.</p>
+  <a class="button" href="{{ url_for('portal.book') }}">Book a visit</a>
+</div>
+{% endif %}
+{% endblock %}

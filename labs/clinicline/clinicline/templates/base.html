@@ -1,0 +1,49 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{% block title %}ClinicLine{% endblock %}</title>
+  <link rel="icon" href="{{ url_for('static', filename='mark.svg') }}" type="image/svg+xml">
+  <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+  <div class="labstrip">
+    <div class="wrap">
+      <span>Training lab with invented patients. It runs on this computer only.</span>
+      <a href="{{ url_for('lab.board') }}">Mission board</a>
+    </div>
+  </div>
+  <header class="site">
+    <div class="wrap">
+      <a class="brand" href="{{ url_for('portal.home') }}"><img src="{{ url_for('static', filename='mark.svg') }}" alt="" width="34" height="34">ClinicLine</a>
+      <nav aria-label="Main">
+        {% if g.user %}
+        <a href="{{ url_for('portal.visits') }}">My visits</a>
+        <a href="{{ url_for('portal.profile') }}">Profile</a>
+        {% if g.user.role == 'receptionist' %}<a href="{{ url_for('desk.overview') }}">Front desk</a>{% endif %}
+        <form method="post" action="{{ url_for('auth.logout') }}">
+          <input type="hidden" name="form_token" value="{{ form_token() }}">
+          <button class="linklike">Sign out</button>
+        </form>
+        {% else %}
+        <a href="{{ url_for('auth.login') }}">Sign in</a>
+        <a class="button small" href="{{ url_for('auth.register') }}">Create account</a>
+        {% endif %}
+      </nav>
+    </div>
+  </header>
+  <main id="main" class="wrap">
+    {% for category, message in get_flashed_messages(with_categories=true) %}
+    <p class="notice {{ 'bad' if category == 'error' }}" role="status">{{ message }}</p>
+    {% endfor %}
+    {% block content %}{% endblock %}
+  </main>
+  <footer class="site">
+    <div class="wrap">
+      <p>ClinicLine is a fictional company. This portal is vulnerable by design. Never enter real personal information.</p>
+    </div>
+  </footer>
+</body>
+</html>

@@ -1,0 +1,29 @@
+{% extends "base.html" %}
+{% block title %}Book a visit | ClinicLine{% endblock %}
+{% block content %}
+<div class="narrow">
+  <h1>Book a visit</h1>
+  <form method="post" class="stack">
+    <input type="hidden" name="form_token" value="{{ form_token() }}">
+    <fieldset>
+      <legend>Clinic</legend>
+      <div class="choices">
+        {% for name in clinics %}
+        <label class="choice"><input type="radio" name="clinic" value="{{ name }}" required {{ 'checked' if (request.form.clinic or g.user.preferred_clinic) == name }}><span>{{ name }}</span></label>
+        {% endfor %}
+      </div>
+    </fieldset>
+    <label>Service
+      <select name="service" required>
+        {% for name, service in services.items() %}<option value="{{ name }}" {{ 'selected' if request.form.service == name }}>{{ name }} with {{ service.clinician }}</option>{% endfor %}
+      </select>
+    </label>
+    <div class="pair">
+      <label>Date<input type="date" name="date" min="{{ first_day }}" max="{{ last_day }}" value="{{ request.form.date }}" required></label>
+      <label>Time<select name="time" required>{% for time in times %}<option {{ 'selected' if request.form.time == time }}>{{ time }}</option>{% endfor %}</select></label>
+    </div>
+    <label>Reason for your visit<textarea name="reason" rows="3" minlength="3" maxlength="200" required>{{ request.form.reason }}</textarea></label>
+    <button class="button">Book visit</button>
+  </form>
+</div>
+{% endblock %}

@@ -1,0 +1,23 @@
+{% extends "base.html" %}
+{% block title %}Front desk | ClinicLine{% endblock %}
+{% block content %}
+<div class="heading"><div><h1>Front desk</h1><p class="muted">Schedule for {{ day }}</p></div>
+  <p class="handover">Shift handover code<code>{{ handover_code }}</code></p></div>
+{% if schedule %}
+<div class="scroll"><table>
+  <thead><tr><th>Time</th><th>Patient</th><th>Service</th><th>Clinic</th><th>Visit</th></tr></thead>
+  <tbody>{% for visit in schedule %}
+    <tr><td>{{ visit.visit_time }}</td><td>{{ visit.patient_name }}</td><td>{{ visit.service }}</td><td>{{ visit.clinic }}</td>
+      <td><a href="{{ url_for('portal.appointment', appointment_id=visit.id) }}">{{ visit.id }}</a></td></tr>
+  {% endfor %}</tbody>
+</table></div>
+{% else %}<p class="empty">No visits are scheduled for this day.</p>{% endif %}
+<h2 class="section">Reports</h2>
+<ul class="reports">
+  {% for report in reports %}
+  <li><div><h3>{{ report.title }}</h3><p class="muted">{{ report.summary }}</p></div>
+    {% if report.audience == g.user.role %}<a class="button quiet small" href="{{ url_for('desk.report', report_id=report.id) }}">Open report</a>
+    {% else %}<span class="locked">Clinical managers only</span>{% endif %}</li>
+  {% endfor %}
+</ul>
+{% endblock %}

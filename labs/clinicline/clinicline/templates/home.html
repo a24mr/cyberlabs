@@ -1,0 +1,30 @@
+{% extends "base.html" %}
+{% block title %}ClinicLine: family clinics in Port Solmere{% endblock %}
+{% block content %}
+<section class="hero">
+  <h1>Three clinics.<br>One line to all of them.</h1>
+  <p class="lead">Book a visit at any ClinicLine clinic in Port Solmere and keep every appointment in one place.</p>
+  <p class="actions">
+    {% if g.user %}
+    <a class="button" href="{{ url_for('portal.book') }}">Book a visit</a>
+    <a class="button quiet" href="{{ url_for('portal.visits') }}">See my visits</a>
+    {% else %}
+    <a class="button" href="{{ url_for('auth.register') }}">Create account</a>
+    <a class="button quiet" href="{{ url_for('auth.login') }}">Sign in</a>
+    {% endif %}
+  </p>
+  <ul class="route" aria-label="Our clinics">
+    {% for name, clinic in clinics.items() %}
+    <li><h2>{{ name }}</h2><p>{{ clinic.address }}</p><p class="muted">{{ clinic.hours }}</p></li>
+    {% endfor %}
+  </ul>
+</section>
+<section>
+  <h2 class="section">What we treat</h2>
+  <dl class="services">
+    {% for name, service in services.items() %}
+    <div><dt>{{ name }}</dt><dd>{{ service.about }}</dd><dd class="muted">With {{ service.clinician }}</dd></div>
+    {% endfor %}
+  </dl>
+</section>
+{% endblock %}

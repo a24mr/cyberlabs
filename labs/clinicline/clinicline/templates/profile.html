@@ -1,0 +1,17 @@
+{% extends "base.html" %}
+{% block title %}Profile | ClinicLine{% endblock %}
+{% block content %}
+<div class="narrow">
+  <h1>Profile</h1>
+  <p class="muted">Account email: {{ g.user.email }}</p>
+  <form id="profile" class="stack" data-endpoint="{{ url_for('portal.update_profile') }}">
+    <label>Full name<input name="full_name" value="{{ g.user.full_name }}" required minlength="2" maxlength="80"></label>
+    <label>Phone<input name="phone" value="{{ g.user.phone }}" placeholder="555-0100" maxlength="30"></label>
+    <label>Date of birth<input name="date_of_birth" type="date" value="{{ g.user.date_of_birth }}"></label>
+    <label>Preferred clinic<select name="preferred_clinic">{% for name in clinics %}<option {{ 'selected' if g.user.preferred_clinic == name }}>{{ name }}</option>{% endfor %}</select></label>
+    <button class="button">Save profile</button>
+    <p id="profile-status" class="status" role="status"></p>
+  </form>
+</div>
+<script src="{{ url_for('static', filename='profile.js') }}" defer></script>
+{% endblock %}

@@ -1,0 +1,16 @@
+{% extends "base.html" %}
+{% block title %}Create account | ClinicLine{% endblock %}
+{% block content %}
+<div class="narrow">
+  <h1>Create your account</h1>
+  <p class="muted">Use invented details. The email address doesn't need to exist.</p>
+  <form method="post" class="stack">
+    <input type="hidden" name="form_token" value="{{ form_token() }}">
+    <label>Full name<input name="full_name" value="{{ request.form.full_name }}" autocomplete="off" required maxlength="80"></label>
+    <label>Email<input name="email" type="email" value="{{ request.form.email }}" placeholder="you@example.com" autocomplete="off" required maxlength="120"></label>
+    <label>Password<input name="password" type="password" autocomplete="new-password" required minlength="8" maxlength="128"><small>At least 8 characters. Don't reuse a real one.</small></label>
+    <button class="button">Create account</button>
+  </form>
+  <p>Already registered? <a href="{{ url_for('auth.login') }}">Sign in</a></p>
+</div>
+{% endblock %}

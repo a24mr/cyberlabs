@@ -1,0 +1,21 @@
+{% extends "base.html" %}
+{% block title %}Visit {{ visit.id }} | ClinicLine{% endblock %}
+{% block content %}
+<p><a href="{{ url_for('portal.visits') }}">Back to my visits</a></p>
+<article class="ticket">
+  <header>
+    <div><p>Visit {{ visit.id }}</p><h1>{{ visit.service }}</h1></div>
+    <p class="big">{{ visit.visit_time }}<span>{{ visit.visit_date }}</span></p>
+  </header>
+  <dl class="facts">
+    <div><dt>Patient</dt><dd>{{ visit.patient_name }}</dd></div>
+    <div><dt>Seen by</dt><dd>{{ visit.clinician }}</dd></div>
+    <div><dt>Clinic</dt><dd>{{ visit.clinic }}<br><span class="muted">{{ address }}</span></dd></div>
+    <div><dt>Reason</dt><dd>{{ visit.reason }}</dd></div>
+    {% if not visit.desk_note %}<div><dt>Front desk note</dt><dd class="muted">None</dd></div>{% endif %}
+  </dl>
+  {% if visit.desk_note %}
+  <section class="desknote"><h2>Front desk note</h2><p class="prose">{{ visit.desk_note }}</p></section>
+  {% endif %}
+</article>
+{% endblock %}
