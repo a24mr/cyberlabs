@@ -32,7 +32,7 @@ Find out how far a patient can get.
 
 ## Requirements
 
-- Windows, Linux, or macOS
+- Windows or Linux (both verified by CI across Python 3.11, 3.12, and 3.13). macOS is not tested, though the lab is pure Python and likely to work.
 - Python 3.11 or newer
 - Internet access for the first start only, to download the Python packages
 
@@ -46,7 +46,7 @@ lab.cmd start
 
 In PowerShell, type `.\lab.cmd start`.
 
-**Linux and macOS**
+**Linux** (and other Unix-like systems)
 
 ```sh
 sh lab.sh start
@@ -102,7 +102,7 @@ On Windows, after the first start:
 .venv\Scripts\python -m pytest
 ```
 
-On Linux and macOS, use `.venv/bin/python` instead.
+On Linux (and other Unix-like systems), use `.venv/bin/python` instead.
 
 ## Troubleshooting
 

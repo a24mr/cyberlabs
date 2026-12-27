@@ -1,5 +1,7 @@
 # CyberLabs
 
+[![tests](https://github.com/a24mr/cyberlabs/actions/workflows/tests.yml/badge.svg)](https://github.com/a24mr/cyberlabs/actions/workflows/tests.yml)
+
 Original, intentionally vulnerable training labs for hands-on web and application security practice. Every lab is a believable, self-contained application that runs on your own machine, with a mission board, flags, and graded hints.
 
 Built as open educational resources for people learning penetration testing.
@@ -37,6 +39,8 @@ sh lab.sh start
 ```
 
 The first start creates an isolated virtual environment inside the lab folder. You need Python 3.11 or newer.
+
+Tested on Windows and Linux with Python 3.11, 3.12, and 3.13 (see CI). macOS is not tested yet.
 
 ## Repository layout
 
